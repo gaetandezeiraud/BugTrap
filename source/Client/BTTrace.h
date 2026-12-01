@@ -40,7 +40,7 @@ public:
 	}
 
 	/// Initialize the object.
-	BTTrace(LPCTSTR pszLogFileName, BUGTRAP_LOGFORMAT eLogFormat) {
+	BTTrace(BT_PCTSTR pszLogFileName, BUGTRAP_LOGFORMAT eLogFormat) {
 		m_eDefaultLogLevel = BTLL_INFO;
 		m_iHandle = BT_OpenLogFile(pszLogFileName, eLogFormat);
 	}
@@ -51,7 +51,7 @@ public:
 	}
 
 	/// Open log file.
-	INT_PTR Open(LPCTSTR pszLogFileName, BUGTRAP_LOGFORMAT eLogFormat) {
+	INT_PTR Open(BT_PCTSTR pszLogFileName, BUGTRAP_LOGFORMAT eLogFormat) {
 		Close();
 		return (m_iHandle = BT_OpenLogFile(pszLogFileName, eLogFormat));
 	}
@@ -100,7 +100,7 @@ public:
 	}
 
 	/// Get custom log file name.
-	LPCTSTR GetFileName(void) const {
+	BT_PCTSTR GetFileName(void) const {
 		return BT_GetLogFileName(m_iHandle);
 	}
 
@@ -160,7 +160,7 @@ public:
 	}
 
 	/// Insert entry into the beginning of custom log file.
-	BOOL InsertF(BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, ...) const {
+	BOOL InsertF(BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, ...) const {
 		va_list argList;
 		va_start(argList, pszFormat);
 		BOOL bResult = BT_InsLogEntryV(m_iHandle, eLogLevel, pszFormat, argList);
@@ -169,7 +169,7 @@ public:
 	}
 
 	/// Insert entry into the beginning of custom log file.
-	BOOL InsertF(LPCTSTR pszFormat, ...) const {
+	BOOL InsertF(BT_PCTSTR pszFormat, ...) const {
 		va_list argList;
 		va_start(argList, pszFormat);
 		BOOL bResult = BT_InsLogEntryV(m_iHandle, m_eDefaultLogLevel, pszFormat, argList);
@@ -178,27 +178,27 @@ public:
 	}
 
 	/// Insert entry into the beginning of custom log file.
-	BOOL InsertV(BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, va_list argList) const {
+	BOOL InsertV(BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, va_list argList) const {
 		return BT_InsLogEntryV(m_iHandle, eLogLevel, pszFormat, argList);
 	}
 
 	/// Insert entry into the beginning of custom log file.
-	BOOL InsertV(LPCTSTR pszFormat, va_list argList) const {
+	BOOL InsertV(BT_PCTSTR pszFormat, va_list argList) const {
 		return BT_InsLogEntryV(m_iHandle, m_eDefaultLogLevel, pszFormat, argList);
 	}
 
 	/// Insert entry into the beginning of custom log file.
-	BOOL Insert(BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszEntry) const {
+	BOOL Insert(BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszEntry) const {
 		return BT_InsLogEntry(m_iHandle, eLogLevel, pszEntry);
 	}
 
 	/// Insert entry into the beginning of custom log file.
-	BOOL Insert(LPCTSTR pszEntry) const {
+	BOOL Insert(BT_PCTSTR pszEntry) const {
 		return BT_InsLogEntry(m_iHandle, m_eDefaultLogLevel, pszEntry);
 	}
 
 	/// Append entry to the end of custom log file.
-	BOOL AppendF(BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, ...) const {
+	BOOL AppendF(BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, ...) const {
 		va_list argList;
 		va_start(argList, pszFormat);
 		BOOL bResult = BT_AppLogEntryV(m_iHandle, eLogLevel, pszFormat, argList);
@@ -207,7 +207,7 @@ public:
 	}
 
 	/// Append entry to the end of custom log file.
-	BOOL AppendF(LPCTSTR pszFormat, ...) const {
+	BOOL AppendF(BT_PCTSTR pszFormat, ...) const {
 		va_list argList;
 		va_start(argList, pszFormat);
 		BOOL bResult = BT_AppLogEntryV(m_iHandle, m_eDefaultLogLevel, pszFormat, argList);
@@ -216,22 +216,22 @@ public:
 	}
 
 	/// Append entry to the end of custom log file.
-	BOOL AppendV(BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, va_list argList) const {
+	BOOL AppendV(BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, va_list argList) const {
 		return BT_AppLogEntryV(m_iHandle, eLogLevel, pszFormat, argList);
 	}
 
 	/// Append entry to the end of custom log file.
-	BOOL AppendV(LPCTSTR pszFormat, va_list argList) const {
+	BOOL AppendV(BT_PCTSTR pszFormat, va_list argList) const {
 		return BT_AppLogEntryV(m_iHandle, m_eDefaultLogLevel, pszFormat, argList);
 	}
 
 	/// Append entry to the end of custom log file.
-	BOOL Append(BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszEntry) const {
+	BOOL Append(BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszEntry) const {
 		return BT_AppLogEntry(m_iHandle, eLogLevel, pszEntry);
 	}
 
 	/// Append entry to the end of custom log file.
-	BOOL Append(LPCTSTR pszEntry) const {
+	BOOL Append(BT_PCTSTR pszEntry) const {
 		return BT_AppLogEntry(m_iHandle, m_eDefaultLogLevel, pszEntry);
 	}
 

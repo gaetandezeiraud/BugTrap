@@ -35,6 +35,20 @@
  #define BUGTRAP_API __declspec(dllimport)
 #endif // ! BUGTRAP_EXPORTS
 
+/*
+ * Character type of the API strings. A build that knows which DLL it links (the CMake
+ * target sets BUGTRAP_UNICODE: 1 for BugTrapU, 0 for BugTrap) gets that type whatever
+ * its own UNICODE setting; otherwise it follows TCHAR, which must then match the DLL.
+ */
+#if ! defined BUGTRAP_UNICODE
+ typedef TCHAR BT_TCHAR;
+#elif BUGTRAP_UNICODE
+ typedef WCHAR BT_TCHAR;
+#else
+ typedef CHAR BT_TCHAR;
+#endif // BUGTRAP_UNICODE
+typedef const BT_TCHAR* BT_PCTSTR;
+
 #ifdef __cplusplus
 extern "C" {
 #endif // __cplusplus
@@ -350,7 +364,7 @@ typedef struct BUGTRAP_LOGFILEENTRY_tag
 	/**
 	 * @brief Log file name.
 	 */
-	TCHAR szLogFileName[MAX_PATH];
+	BT_TCHAR szLogFileName[MAX_PATH];
 }
 BUGTRAP_LOGFILEENTRY;
 
@@ -362,11 +376,11 @@ typedef struct BUGTRAP_REGEXPORTENTRY_tag
 	/**
 	 * @brief Log file name.
 	 */
-	TCHAR szLogFileName[MAX_PATH];
+	BT_TCHAR szLogFileName[MAX_PATH];
 	/**
 	 * @brief Exported registry key.
 	 */
-	TCHAR szRegKey[MAX_PATH];
+	BT_TCHAR szRegKey[MAX_PATH];
 }
 BUGTRAP_REGEXPORTENTRY;
 
@@ -378,7 +392,7 @@ typedef void (CALLBACK * BT_ErrHandler)(INT_PTR nErrHandlerParam);
 /**
 * @brief Type definition of user-defined activity handler.
 */
-typedef void (CALLBACK * BT_CustomActivityHandler)(LPCTSTR pszReportFilePath,  INT_PTR nCustomActivityHandlerParam);
+typedef void (CALLBACK * BT_CustomActivityHandler)(BT_PCTSTR pszReportFilePath,  INT_PTR nCustomActivityHandlerParam);
 
 /** @} */
 
@@ -390,28 +404,28 @@ typedef void (CALLBACK * BT_CustomActivityHandler)(LPCTSTR pszReportFilePath,  I
 /**
  * @brief Get application name.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetAppName(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetAppName(void);
 /**
  * @brief Set application name of the project where BugTrap is used.
  */
-BUGTRAP_API void APIENTRY BT_SetAppName(LPCTSTR pszAppName);
+BUGTRAP_API void APIENTRY BT_SetAppName(BT_PCTSTR pszAppName);
 /**
  * @brief Get application id.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetAppId(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetAppId(void);
 /**
  * @brief Set application Id of the project where BugTrap is used.
  * Useful for identifying application uniquely by a server.
  */
-BUGTRAP_API void APIENTRY BT_SetAppId(LPCTSTR pszAppName);
+BUGTRAP_API void APIENTRY BT_SetAppId(BT_PCTSTR pszAppName);
 /**
  * @brief Get application version number.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetAppVersion(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetAppVersion(void);
 /**
  * @brief Set application version number.
  */
-BUGTRAP_API void APIENTRY BT_SetAppVersion(LPCTSTR pszAppVersion);
+BUGTRAP_API void APIENTRY BT_SetAppVersion(BT_PCTSTR pszAppVersion);
 /**
  * @brief Read application name and version number from version info block.
  * @note @a hModule can be set to NULL for the main executable.
@@ -443,11 +457,11 @@ BUGTRAP_API void APIENTRY BT_SetModule(HMODULE hModule);
 /**
  * @brief Get user defined message displayed on the screen.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetDialogMessage(BUGTRAP_DIALOGMESSAGE eDialogMessage);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetDialogMessage(BUGTRAP_DIALOGMESSAGE eDialogMessage);
 /**
  * @brief Set user defined message displayed on the screen.
  */
-BUGTRAP_API void APIENTRY BT_SetDialogMessage(BUGTRAP_DIALOGMESSAGE eDialogMessage, LPCTSTR pszMessage);
+BUGTRAP_API void APIENTRY BT_SetDialogMessage(BUGTRAP_DIALOGMESSAGE eDialogMessage, BT_PCTSTR pszMessage);
 /** @} */
 
 
@@ -459,19 +473,19 @@ BUGTRAP_API void APIENTRY BT_SetDialogMessage(BUGTRAP_DIALOGMESSAGE eDialogMessa
 /**
  * @brief Get HTTP address of product support site.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetSupportURL(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetSupportURL(void);
 /**
  * @brief Set HTTP address of product support site.
  */
-BUGTRAP_API void APIENTRY BT_SetSupportURL(LPCTSTR pszSupportURL);
+BUGTRAP_API void APIENTRY BT_SetSupportURL(BT_PCTSTR pszSupportURL);
 /**
  * @brief Get product support e-mail address.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetSupportEMail(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetSupportEMail(void);
 /**
  * @brief Set product support e-mail address.
  */
-BUGTRAP_API void APIENTRY BT_SetSupportEMail(LPCTSTR pszSupportEMail);
+BUGTRAP_API void APIENTRY BT_SetSupportEMail(BT_PCTSTR pszSupportEMail);
 
 /** @} */
 
@@ -487,12 +501,12 @@ BUGTRAP_API void APIENTRY BT_SetSupportEMail(LPCTSTR pszSupportEMail);
  * @brief Get host name of BugTrap Server. This server can automatically
  * gather bug reports for the application.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetSupportHost(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetSupportHost(void);
 /**
  * @brief Set host name (address) of BugTrap Server. This server
  * can automatically gather bug reports for the application.
  */
-BUGTRAP_API void APIENTRY BT_SetSupportHost(LPCTSTR pszSupportHost);
+BUGTRAP_API void APIENTRY BT_SetSupportHost(BT_PCTSTR pszSupportHost);
 /**
  * @brief Get port number of BugTrap Server. This server can automatically
  * gather bug reports for the application.
@@ -507,17 +521,17 @@ BUGTRAP_API void APIENTRY BT_SetSupportPort(SHORT nSupportPort);
  * @brief Set host name (address) and port number of BugTrap Server. This server
  * can automatically gather bug reports for the application.
  */
-BUGTRAP_API void APIENTRY BT_SetSupportServer(LPCTSTR pszSupportHost, SHORT nSupportPort);
+BUGTRAP_API void APIENTRY BT_SetSupportServer(BT_PCTSTR pszSupportHost, SHORT nSupportPort);
 /**
  * @brief Get error notification e-mail address.
  * BugTrap Server may automatically notify product support by e-mail about new bug reports.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetNotificationEMail(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetNotificationEMail(void);
 /**
  * @brief Set error notification e-mail address.
  * BugTrap Server may automatically notify product support by e-mail about new bug reports.
  */
-BUGTRAP_API void APIENTRY BT_SetNotificationEMail(LPCTSTR pszNotificationEMail);
+BUGTRAP_API void APIENTRY BT_SetNotificationEMail(BT_PCTSTR pszNotificationEMail);
 
 /** @} */
 
@@ -556,11 +570,11 @@ BUGTRAP_API void APIENTRY BT_SetReportFormat(BUGTRAP_REPORTFORMAT eReportFormat)
 /**
  * @brief Get user defined message. This message may be printed to a log file.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetUserMessage(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetUserMessage(void);
 /**
  * @brief Set user defined message. This message may be printed to a log file.
  */
-BUGTRAP_API void APIENTRY BT_SetUserMessage(LPCTSTR pszUserMessage);
+BUGTRAP_API void APIENTRY BT_SetUserMessage(BT_PCTSTR pszUserMessage);
 /**
  * @brief Set user defined message. This message may be printed to a log file.
  */
@@ -592,20 +606,20 @@ BUGTRAP_API void APIENTRY BT_SetExitMode(BUGTRAP_EXITMODE eExitMode);
 /**
  * @brief Get the path of error report.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetReportFilePath(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetReportFilePath(void);
 /**
  * @brief Set the path of error report.
  * This function has effect only for @a BTA_SAVEREPORT activity.
  */
-BUGTRAP_API void APIENTRY BT_SetReportFilePath(LPCTSTR pszReportFilePath);
+BUGTRAP_API void APIENTRY BT_SetReportFilePath(BT_PCTSTR pszReportFilePath);
 /**
  * @brief Get the name of MAPI profile.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetMailProfile(void);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetMailProfile(void);
 /**
  * @brief Set the name and password of MAPI profile.
  */
-BUGTRAP_API void APIENTRY BT_SetMailProfile(LPCTSTR pszMailProfile, LPCTSTR pszMailPassword);
+BUGTRAP_API void APIENTRY BT_SetMailProfile(BT_PCTSTR pszMailProfile, BT_PCTSTR pszMailPassword);
 
 /** @} */
 
@@ -617,22 +631,22 @@ BUGTRAP_API void APIENTRY BT_SetMailProfile(LPCTSTR pszMailProfile, LPCTSTR pszM
 /**
  * @brief Export registry key to the file.
  */
-BUGTRAP_API int APIENTRY BT_ExportRegistryKey(LPCTSTR pszRegFile, LPCTSTR pszRegKey);
+BUGTRAP_API int APIENTRY BT_ExportRegistryKey(BT_PCTSTR pszRegFile, BT_PCTSTR pszRegKey);
 /**
  * @brief Add custom log entry to the list of custom log files
  * attached to bug report.
  */
-BUGTRAP_API void APIENTRY BT_AddLogFile(LPCTSTR pszLogFile);
+BUGTRAP_API void APIENTRY BT_AddLogFile(BT_PCTSTR pszLogFile);
 /**
  * @brief Add custom log entry to the list of custom log files
  * attached to bug report.
  */
-BUGTRAP_API void APIENTRY BT_AddRegFile(LPCTSTR pszRegFile, LPCTSTR pszRegKey);
+BUGTRAP_API void APIENTRY BT_AddRegFile(BT_PCTSTR pszRegFile, BT_PCTSTR pszRegKey);
 /**
  * @brief Delete custom log entry from the list of custom log files
  * attached to bug report.
  */
-BUGTRAP_API void APIENTRY BT_DeleteLogFile(LPCTSTR pszLogFile);
+BUGTRAP_API void APIENTRY BT_DeleteLogFile(BT_PCTSTR pszLogFile);
 /**
  * @brief Clear the list of custom log files attached to bug report.
  */
@@ -696,7 +710,7 @@ BUGTRAP_API void APIENTRY BT_SetCustomActivityHandler(BT_CustomActivityHandler p
 /**
  * @brief Open custom log file. This function is thread safe.
  */
-BUGTRAP_API INT_PTR APIENTRY BT_OpenLogFile(LPCTSTR pszLogFileName, BUGTRAP_LOGFORMAT eLogFormat);
+BUGTRAP_API INT_PTR APIENTRY BT_OpenLogFile(BT_PCTSTR pszLogFileName, BUGTRAP_LOGFORMAT eLogFormat);
 /**
  * @brief Close custom log file. This function is thread safe.
  */
@@ -709,7 +723,7 @@ BUGTRAP_API BOOL APIENTRY BT_FlushLogFile(INT_PTR iHandle);
 /**
  * @brief Get custom log file name. This function is thread safe.
  */
-BUGTRAP_API LPCTSTR APIENTRY BT_GetLogFileName(INT_PTR iHandle);
+BUGTRAP_API BT_PCTSTR APIENTRY BT_GetLogFileName(INT_PTR iHandle);
 /**
  * @brief Get maximum log file size in records. This function is thread safe.
  */
@@ -757,27 +771,27 @@ BUGTRAP_API BOOL APIENTRY BT_ClearLog(INT_PTR iHandle);
 /**
  * @brief Insert entry into the beginning of custom log file. This function is thread safe.
  */
-BUGTRAP_API BOOL CDECL BT_InsLogEntryF(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, ...);
+BUGTRAP_API BOOL CDECL BT_InsLogEntryF(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, ...);
 /**
  * @brief Append entry to the end of custom log file. This function is thread safe.
  */
-BUGTRAP_API BOOL CDECL BT_AppLogEntryF(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, ...);
+BUGTRAP_API BOOL CDECL BT_AppLogEntryF(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, ...);
 /**
  * @brief Insert entry into the beginning of custom log file. This function is thread safe.
  */
-BUGTRAP_API BOOL APIENTRY BT_InsLogEntryV(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, va_list argList);
+BUGTRAP_API BOOL APIENTRY BT_InsLogEntryV(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, va_list argList);
 /**
  * @brief Append entry to the end of custom log file. This function is thread safe.
  */
-BUGTRAP_API BOOL APIENTRY BT_AppLogEntryV(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszFormat, va_list argList);
+BUGTRAP_API BOOL APIENTRY BT_AppLogEntryV(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszFormat, va_list argList);
 /**
  * @brief Insert entry into the beginning of custom log file. This function is thread safe.
  */
-BUGTRAP_API BOOL APIENTRY BT_InsLogEntry(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszEntry);
+BUGTRAP_API BOOL APIENTRY BT_InsLogEntry(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszEntry);
 /**
  * @brief Append entry to the end of custom log file. This function is thread safe.
  */
-BUGTRAP_API BOOL APIENTRY BT_AppLogEntry(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, LPCTSTR pszEntry);
+BUGTRAP_API BOOL APIENTRY BT_AppLogEntry(INT_PTR iHandle, BUGTRAP_LOGLEVEL eLogLevel, BT_PCTSTR pszEntry);
 
 /** @} */
 
@@ -804,11 +818,11 @@ BUGTRAP_API void BT_InterceptSUEF(HMODULE hModule, BOOL bOverride);
 /**
  * @brief Take a snapshot of program memory and save it to a file.
  */
-BUGTRAP_API BOOL APIENTRY BT_SaveSnapshot(PCTSTR pszFileName);
+BUGTRAP_API BOOL APIENTRY BT_SaveSnapshot(BT_PCTSTR pszFileName);
 /**
  * @brief Take a snapshot of program memory and save it to a file.
  */
-BUGTRAP_API BOOL APIENTRY BT_SaveSnapshotEx(PEXCEPTION_POINTERS pExceptionPointers, PCTSTR pszFileName);
+BUGTRAP_API BOOL APIENTRY BT_SaveSnapshotEx(PEXCEPTION_POINTERS pExceptionPointers, BT_PCTSTR pszFileName);
 /**
  * @brief Take a snapshot of program memory and send over network.
  */

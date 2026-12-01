@@ -51,10 +51,10 @@ target_include_directories(BugTrap
 
 # Same names as the Visual Studio outputs: BugTrap[U][D].dll.
 if(BUGTRAP_UNICODE)
-    target_compile_definitions(BugTrap PRIVATE UNICODE _UNICODE)
+    target_compile_definitions(BugTrap PRIVATE UNICODE _UNICODE INTERFACE BUGTRAP_UNICODE=1)
     set(output_name BugTrapU)
 else()
-    target_compile_definitions(BugTrap PRIVATE _MBCS)
+    target_compile_definitions(BugTrap PRIVATE _MBCS INTERFACE BUGTRAP_UNICODE=0)
     set(output_name BugTrap)
 endif()
 set_target_properties(BugTrap PROPERTIES
