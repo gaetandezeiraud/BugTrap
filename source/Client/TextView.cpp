@@ -486,7 +486,7 @@ void CTextView::CountLines(void)
 	DWORD dwFileSize = GetFileSize(m_hFile, NULL);
 	DWORD dwFilePos = SetFilePointer(m_hFile, 0, NULL, FILE_CURRENT);
 	dwFileSize -= dwFilePos;
-	DWORD dwBufferSize = min(dwFileSize, g_dwMaxBufferSize);
+	DWORD dwBufferSize = GetFileBufferSize(dwFileSize);
 	PBYTE pFileBuffer = new BYTE[dwBufferSize];
 	if (pFileBuffer == NULL)
 		return;
@@ -616,6 +616,7 @@ void CTextView::LoadCache(void)
 		::GetTextMetrics(hdc, &tmetr);
 		int nExtraWidth = tmetr.tmAveCharWidth + LOWORD(GetTabbedTextExtent(hdc, g_szEllipsis, g_dwEllipsisLength, 0, NULL));
 
+		DWORD dwLineBufferPos = 0, dwTextCachePos = 0;
 		if (m_pTextCache == NULL)
 		{
 			_ASSERTE(MAX_NUMBER_OF_SYMBOLS <= TEXT_CACHE_SIZE);
@@ -626,9 +627,7 @@ void CTextView::LoadCache(void)
 				goto end;
 			}
 		}
-		const CLineInfo& rLineInfo = m_arrLines[(size_t)0];
-		SetFilePointer(m_hFile, rLineInfo.m_dwLineStart, NULL, FILE_BEGIN);
-		DWORD dwLineBufferPos = 0, dwTextCachePos = 0;
+		SetFilePointer(m_hFile, m_arrLines[(size_t)0].m_dwLineStart, NULL, FILE_BEGIN);
 		for (;;)
 		{
 			DWORD dwNumRead = 0;

@@ -510,17 +510,15 @@ void CHexView::LoadCache(void)
 	_ASSERTE(m_hFile != INVALID_HANDLE_VALUE);
 	m_dwFileSize = GetFileSize(m_hFile, NULL);
 	m_dwFirstCachedLine = 0;
-	DWORD dwCacheSize = min(m_dwFileSize, CACHE_SIZE);
+	DWORD dwCacheSize = GetCacheSize();
 	m_pbCache = new BYTE[dwCacheSize];
 	if (m_pbCache == NULL)
-	{
 		ResetFile();
-		goto end;
+	else
+	{
+		DWORD dwNumRead = 0;
+		ReadFile(m_hFile, m_pbCache, dwCacheSize, &dwNumRead, NULL);
 	}
-	DWORD dwNumRead = 0;
-	ReadFile(m_hFile, m_pbCache, dwCacheSize, &dwNumRead, NULL);
-
-end:
 	ResizeHexView(TRUE);
 }
 
@@ -529,7 +527,7 @@ end:
  */
 void CHexView::CacheLine(DWORD dwCachedLineNum)
 {
-	DWORD dwCacheSize = min(m_dwFileSize, CACHE_SIZE);
+	DWORD dwCacheSize = GetCacheSize();
 	DWORD dwNumCachedLines = dwCacheSize / LINE_WIDTH;
 	if (dwCacheSize % LINE_WIDTH)
 		++dwNumCachedLines;

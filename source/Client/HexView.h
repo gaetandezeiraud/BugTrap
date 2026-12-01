@@ -62,6 +62,8 @@ private:
 	void LoadCache(void);
 	/// Load line to the cache.
 	void CacheLine(DWORD dwCachedLineNum);
+	/// Number of file bytes the cache holds.
+	DWORD GetCacheSize(void) const { return std::min<DWORD>(m_dwFileSize, CACHE_SIZE); }
 	/// Get current font metrics.
 	void GetTextMetrics(PTEXTMETRIC pTextMetric);
 

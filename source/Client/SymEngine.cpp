@@ -2935,7 +2935,7 @@ BOOL CSymEngine::AddFileToArchive(zipFile hZipFile, PCTSTR pszFilePath, PCTSTR p
 	if (hFile != INVALID_HANDLE_VALUE)
 	{
 		DWORD dwFileSize = GetFileSize(hFile, NULL);
-		DWORD dwBufferSize = min(dwFileSize, g_dwMaxBufferSize);
+		DWORD dwBufferSize = GetFileBufferSize(dwFileSize);
 		PBYTE pFileBuffer = new BYTE[dwBufferSize];
 		if (pFileBuffer)
 		{

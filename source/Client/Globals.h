@@ -48,6 +48,8 @@
 
 /// Maximum size of memory buffer (100K).
 const DWORD g_dwMaxBufferSize = 100 * 1024;
+/// Size of the buffer that reads a file in chunks.
+inline DWORD GetFileBufferSize(DWORD dwFileSize) { return std::min(dwFileSize, g_dwMaxBufferSize); }
 /// Protocol signature.
 const DWORD g_dwProtocolSignature = (('B' << 0) | ('T' << 8) | ('0' << 16) | ('1' << 24));
 

@@ -29,6 +29,10 @@
  #undef USE_VDMDBG
 #endif
 
+// Same build whether or not the including project defines NOMINMAX: use std::min/std::max.
+#ifndef NOMINMAX
+ #define NOMINMAX
+#endif
 #include <windows.h>
 #include <windowsx.h>
 #include <tchar.h>
@@ -38,6 +42,7 @@
 #include <commctrl.h>
 #include <commdlg.h>
 #include <stdlib.h>
+#include <algorithm>
 #include <psapi.h>
 #include <tlhelp32.h>
 #include <dbghelp.h>

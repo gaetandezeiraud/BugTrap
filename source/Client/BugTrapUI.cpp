@@ -206,7 +206,7 @@ static DWORD WSASendReport(PCTSTR pszHostName, CTransferThreadParams* pTransferT
 						dwNotificationEMailSize;    // Notification e-mail
 
 		DWORD dwFileSize = GetFileSize(hFile, NULL);
-		DWORD dwBufferSize = max(dwMaxHeaderSize, min(dwFileSize, g_dwMaxBufferSize));
+		DWORD dwBufferSize = std::max(dwMaxHeaderSize, GetFileBufferSize(dwFileSize));
 		PBYTE pBuffer = new BYTE[dwBufferSize];
 		if (pBuffer)
 		{
@@ -245,6 +245,8 @@ static DWORD WSASendReport(PCTSTR pszHostName, CTransferThreadParams* pTransferT
 						CMemStream MemStream(256);
 						CUTF8EncStream EncStream(&MemStream);
 						BOOL bConnected = FALSE;
+						size_t nHeaderPosition = 0;
+						DWORD dwPacketSize = 0;
 						HANDLE hCompletionEvent = pTransferThreadParams->GetCompletionEvent();
 						// Implicitly put socket in non-blocking mode.
 						if (WSAEventSelect(sock, hCompletionEvent, FD_CONNECT) == SOCKET_ERROR)
@@ -281,8 +283,6 @@ static DWORD WSASendReport(PCTSTR pszHostName, CTransferThreadParams* pTransferT
 							dwErrorCode = WSAGetLastError();
 							goto end; // Internal error.
 						}
-
-						size_t nHeaderPosition = 0;
 
 						// Protocol signature.
 						*(PDWORD)(pBuffer + nHeaderPosition) = g_dwProtocolSignature;
@@ -322,8 +322,7 @@ static DWORD WSASendReport(PCTSTR pszHostName, CTransferThreadParams* pTransferT
 						}
 
 						// Report file extension.
-						PCTSTR pszReportFileExtension = CSymEngine::GetReportFileExtension();
-						if (! WriteBinaryString(EncStream, pszReportFileExtension, pBuffer, nHeaderPosition, dwBufferSize))
+						if (! WriteBinaryString(EncStream, CSymEngine::GetReportFileExtension(), pBuffer, nHeaderPosition, dwBufferSize))
 						{
 							dwErrorCode = ERROR_INTERNAL_ERROR;
 							goto end; // Internal error.
@@ -344,7 +343,7 @@ static DWORD WSASendReport(PCTSTR pszHostName, CTransferThreadParams* pTransferT
 						ZeroMemory(&ov, sizeof(ov));
 						ov.hEvent = hCompletionEvent;
 
-						DWORD dwPacketSize = (DWORD)nHeaderPosition;
+						dwPacketSize = (DWORD)nHeaderPosition;
 						for (;;)
 						{
 							WSABUF buf;
@@ -649,7 +648,7 @@ static DWORD HTTPSendReport(PCTSTR pszSupportUrl, CTransferThreadParams* pTransf
 		if (hFile != INVALID_HANDLE_VALUE)
 		{
 			DWORD dwFileSize = GetFileSize(hFile, NULL);
-			DWORD dwBufferSize = min(dwFileSize, g_dwMaxBufferSize);
+			DWORD dwBufferSize = GetFileBufferSize(dwFileSize);
 			PBYTE pBuffer = new BYTE[dwBufferSize];
 			if (pBuffer != NULL)
 			{

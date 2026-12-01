@@ -146,6 +146,11 @@ void CPtrRefEngine<TYPE, TRAITS>::Release(void)
 template <typename TYPE, class TRAITS, class ENGINE>
 class CBaseSmartPtr : protected ENGINE
 {
+protected:
+	using ENGINE::GetPtr;
+	using ENGINE::Assign;
+	using ENGINE::Release;
+
 public:
 	CBaseSmartPtr(void) { Assign(NULL); }
 	explicit CBaseSmartPtr(TYPE* ptr) { Assign(ptr); }
@@ -206,6 +211,9 @@ public:
 template <typename TYPE, class ENGINE = CPtrRefEngine<TYPE, CArrayTraits> >
 class CSmartArray : public CBaseClass
 {
+protected:
+	using CBaseClass::GetPtr;
+
 public:
 	CSmartArray(void) : CBaseClass() { }
 	explicit CSmartArray(TYPE* ptr) : CBaseClass(ptr) { }

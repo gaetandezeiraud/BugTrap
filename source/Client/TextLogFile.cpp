@@ -41,7 +41,7 @@ BOOL CTextLogFile::LoadEntries(void)
 			CloseHandle(hFile);
 			return TRUE;
 		}
-		DWORD dwBufferSize = min(dwFileSize, g_dwMaxBufferSize);
+		DWORD dwBufferSize = GetFileBufferSize(dwFileSize);
 		PBYTE pFileBuffer = new BYTE[dwBufferSize];
 		if (pFileBuffer)
 		{
