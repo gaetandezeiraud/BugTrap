@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2025-vs2026
 
     steps:
       - name: Checkout
@@ -28,17 +28,11 @@ jobs:
       - name: Build all configurations
         run: |
           $configs = @(
-            ".NET Debug|Win32",
             ".NET Debug|x64",
-            ".NET Release|Win32",
             ".NET Release|x64",
-            "Debug|Win32",
             "Debug|x64",
-            "Release|Win32",
             "Release|x64",
-            "Unicode Debug|Win32",
             "Unicode Debug|x64",
-            "Unicode Release|Win32",
             "Unicode Release|x64"
           )
 
@@ -48,7 +42,7 @@ jobs:
             $plat = $parts[1]
 
             echo "=== Building $conf ($plat) ==="
-            msbuild source/BugTrap.vs2022.sln /p:Configuration="$conf" /p:Platform="$plat" /m
+            msbuild source/BugTrap.vs2026.slnx /p:Configuration="$conf" /p:Platform="$plat" /m
           }
 
       #

@@ -6,7 +6,7 @@
 This project is a fork of https://github.com/bchavez/BugTrap. With a different philosophy, **break things**, **remove deprecated stuff** and have a **light version that does the bare minimum** (generate and sending crash report to remote server or in a local folder).
 
 ## Changelog:    
-* Add support for VS2022 & 2026 (VS2026 recommanded)
+* Add support for VS2026 (VS2022 and older are no longer supported)
 * Add CMake support (native client)
 * Add support for https server
 * Upgrade zlib
