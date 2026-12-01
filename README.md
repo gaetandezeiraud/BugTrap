@@ -7,6 +7,7 @@ This project is a fork of https://github.com/bchavez/BugTrap. With a different p
 
 ## Changelog:    
 * Add support for VS2022 & 2026 (VS2026 recommanded)
+* Add CMake support (native client)
 * Add support for https server
 * Upgrade zlib
 * Remove x86 support
@@ -39,6 +40,26 @@ The BugTrap source code and binaries in this repository are granted by the origi
 * `BTAtlWindow.h` - ATL/WTL exception handlers.
 
 Please see ["BugTrap Developer's Guide"](https://raw.githubusercontent.com/Brouilles/BugTrap/master/doc/BugTrap.pdf) for additional information about file types used by BugTrap for Win32/x64.
+
+## Build with CMake
+
+The native client builds with CMake and MSVC (x64). The managed (.NET) variant still needs the Visual Studio solutions in `source/`.
+
+```
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+```
+
+Or from another CMake project:
+
+```cmake
+add_subdirectory(BugTrap)
+target_link_libraries(MyGame PRIVATE BugTrap::BugTrap)
+```
+
+* `BUGTRAP_UNICODE` (default `ON`) builds `BugTrapU[D].dll`; `OFF` builds the multi-byte `BugTrap[D].dll`.
+* The CRT is static (`/MT`, as in the Visual Studio projects) unless the parent project sets `CMAKE_MSVC_RUNTIME_LIBRARY`.
+* Ship `dbghelp.dll` next to the DLL, as with the Visual Studio build.
 
 ## Screenshots
 ![Screenshot](https://raw.githubusercontent.com/Brouilles/BugTrap/master/doc/Screenshot2.png)
