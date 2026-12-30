@@ -19,15 +19,18 @@
     <BuildType Solution="Release|.NET x64" Project=".NET Release" />
     <BuildType Solution="Unicode Debug|.NET x64" Project=".NET Debug" />
     <BuildType Solution="Unicode Release|.NET x64" Project=".NET Release" />
-    <Platform Solution="*|.NET x64" Project="Win32" />
+    <Platform Project="x64" />
     <Build Solution="Unicode Debug|.NET x64" Project="false" />
     <Build Solution="Unicode Release|.NET x64" Project="false" />
   </Project>
   <Project Path="Examples/BugTrapNetTest/BugTrapNetTest.vs2026.csproj" Id="2865a152-a874-4a04-80bd-c7ba15cb023c">
+    <BuildDependency Project="Client/BugTrap.vs2026.vcxproj" />
     <BuildType Solution="Unicode Debug|*" Project="Release" />
     <BuildType Solution="Unicode Release|*" Project="Release" />
     <Platform Project="x64" />
     <Build Project="false" />
+    <Build Solution="Debug|.NET x64" Project="true" />
+    <Build Solution="Release|.NET x64" Project="true" />
   </Project>
   <Project Path="zlib/zlib.vs2026.vcxproj" Id="b5919129-6716-499d-9516-04ec34c86cdf">
     <BuildType Solution="Debug|.NET x64" Project="MD Debug" />
@@ -36,7 +39,7 @@
     <BuildType Solution="Unicode Debug|x64" Project="Debug" />
     <BuildType Solution="Unicode Release|.NET x64" Project="MD Release" />
     <BuildType Solution="Unicode Release|x64" Project="Release" />
-    <Platform Solution="*|.NET x64" Project="Win32" />
+    <Platform Project="x64" />
     <Build Solution="Unicode Debug|.NET x64" Project="false" />
     <Build Solution="Unicode Release|.NET x64" Project="false" />
   </Project>

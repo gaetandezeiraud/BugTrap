@@ -191,12 +191,12 @@ namespace NetThunks
 			*rEntry.m_szSourceFile = L'\0';
 		int lineNumber = stackFrame->GetFileLineNumber();
 		if (lineNumber != 0)
-			_ultow_s(lineNumber, rEntry.m_szLineNumber, countof(rEntry.m_szLineNumber));
+			_ultow_s(lineNumber, rEntry.m_szLineNumber, countof(rEntry.m_szLineNumber), 10);
 		else
 			*rEntry.m_szLineNumber = L'\0';
 		int columnNumber = stackFrame->GetFileColumnNumber();
 		if (columnNumber != 0)
-			_ultow_s(columnNumber, rEntry.m_szColumnNumber, countof(rEntry.m_szColumnNumber));
+			_ultow_s(columnNumber, rEntry.m_szColumnNumber, countof(rEntry.m_szColumnNumber), 10);
 		else
 			*rEntry.m_szColumnNumber = L'\0';
 		if (lineNumber != 0)
@@ -210,14 +210,6 @@ namespace NetThunks
 			*rEntry.m_szLineInfo = L'\0';
 	}
 
-	gcroot<StackFrameEnumerator^> EnumStackFrames(void)
-	{
-		if (IsNetException())
-			return EnumStackFrames(ExceptionHandler::Exception);
-		else
-			return EnumStackFrames(Thread::CurrentThread);
-	}
-
 	gcroot<StackFrameEnumerator^> EnumStackFrames(gcroot<Exception^> exception)
 	{
 		StackFrameEnumerator^ stackFrameEnumerator = nullptr;
@@ -228,20 +220,6 @@ namespace NetThunks
 		catch (Exception^ exception2)
 		{
 			Debug::WriteLine(exception2);
-		}
-		return gcroot<StackFrameEnumerator^>(stackFrameEnumerator);
-	}
-
-	gcroot<StackFrameEnumerator^> EnumStackFrames(gcroot<Thread^> thread)
-	{
-		StackFrameEnumerator^ stackFrameEnumerator = nullptr;
-		try
-		{
-			stackFrameEnumerator = gcnew StackFrameEnumerator(thread);
-		}
-		catch (Exception^ exception)
-		{
-			Debug::WriteLine(exception);
 		}
 		return gcroot<StackFrameEnumerator^>(stackFrameEnumerator);
 	}
@@ -310,7 +288,7 @@ namespace NetThunks
 #ifdef _DEBUG
 			Debug::Assert(process != nullptr);
 #endif
-			_ultow_s(process->Id, rErrorInfo.m_szProcessID, countof(rErrorInfo.m_szProcessID));
+			_ultow_s(process->Id, rErrorInfo.m_szProcessID, countof(rErrorInfo.m_szProcessID), 10);
 			//String^ processName = process->ProcessName;
 			String^ processName = Path::GetFileName(process->MainModule->ModuleName);
 			if (processName != nullptr)
@@ -332,7 +310,7 @@ namespace NetThunks
 			}
 			else
 				*rErrorInfo.m_szAppDomainName = L'\0';
-			_ultow_s(appDomain->Id, rErrorInfo.m_szAppDomainID, countof(rErrorInfo.m_szAppDomainID));
+			_ultow_s(appDomain->Id, rErrorInfo.m_szAppDomainID, countof(rErrorInfo.m_szAppDomainID), 10);
 			return true;
 		}
 		catch (Exception^ exception)
@@ -522,9 +500,7 @@ namespace NetThunks
 		{
 			Trace::Close();
 			Trace::Listeners->Clear();
-			Debug::Close();
-			Debug::Listeners->Clear();
-			Debug::Listeners->Add(gcnew DefaultTraceListener());
+			Trace::Listeners->Add(gcnew DefaultTraceListener());
 		}
 		catch (Exception^ exception)
 		{

@@ -52,7 +52,6 @@ public:
 
 	CNetStackTrace(void);
 	CNetStackTrace(gcroot<Exception^> exception);
-	CNetStackTrace(gcroot<Thread^> thread);
 	void InitStackTrace(void);
 	bool GetFirstStackTraceEntry(CNetStackTraceEntry& rEntry);
 	bool GetNextStackTraceEntry(CNetStackTraceEntry& rEntry);
@@ -116,11 +115,7 @@ namespace NetThunks
 		GetThreadInfo(Thread::CurrentThread, dwThreadID, pszThreadName, dwThreadNameSize);
 	}
 
-	gcroot<StackFrameEnumerator^> EnumStackFrames(void);
-
 	gcroot<StackFrameEnumerator^> EnumStackFrames(gcroot<Exception^> exception);
-
-	gcroot<StackFrameEnumerator^> EnumStackFrames(gcroot<Thread^> thread);
 
 	void InitStackTrace(gcroot<StackFrameEnumerator^> gcStackFrameEnumerator);
 
@@ -150,11 +145,6 @@ namespace NetThunks
 
 	void FlushTraceListeners(void);
 
-	inline gcroot<Thread^> GetCurrentThread(void)
-	{
-		return gcroot<Thread^>(Thread::CurrentThread);
-	}
-
 	inline gcroot<Exception^> GetInnerException(gcroot<Exception^> gcException)
 	{
 		Exception^ exception = gcException;
@@ -176,18 +166,13 @@ namespace NetThunks
 #pragma unmanaged ///////////////////////////////////////////////////////////////////////////////
 
 inline CNetStackTrace::CNetStackTrace(void) :
-	m_gcStackFrameEnumerator(NetThunks::EnumStackFrames())
+	m_gcStackFrameEnumerator(NetThunks::EnumStackFrames(NetThunks::GetNetException()))
 {
 }
 
 inline CNetStackTrace::CNetStackTrace(gcroot<Exception^> exception) :
 	m_gcStackFrameEnumerator(NetThunks::EnumStackFrames(exception)),
 	m_gcException(exception)
-{
-}
-
-inline CNetStackTrace::CNetStackTrace(gcroot<Thread^> thread) :
-	m_gcStackFrameEnumerator(NetThunks::EnumStackFrames(thread))
 {
 }
 

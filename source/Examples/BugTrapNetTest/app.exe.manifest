@@ -2,8 +2,8 @@
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
   <assemblyIdentity
     version="1.0.0.0"
-    processorArchitecture="X86"
-    name="Microsoft.Windows.Common-Controls"
+    processorArchitecture="amd64"
+    name="BugTrapNetTest"
     type="win32"
 />
   <description>Windows forms common controls manifest</description>
@@ -13,7 +13,7 @@
         type="win32"
         name="Microsoft.Windows.Common-Controls"
         version="6.0.0.0"
-        processorArchitecture="X86"
+        processorArchitecture="amd64"
         publicKeyToken="6595b64144ccf1df"
         language="*"
         />

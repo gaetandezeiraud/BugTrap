@@ -20,10 +20,9 @@ namespace BugTrapNetTest
 		{
 			// initialize exception handler
 			ExceptionHandler.AppName = "BugTrapNetTest";
-			ExceptionHandler.Flags = FlagsType.DetailedMode | FlagsType.ScreenCapture | FlagsType.AttachReport | FlagsType.EditMail;
+			ExceptionHandler.Flags = FlagsType.DetailedMode | FlagsType.ScreenCapture | FlagsType.AttachReport;
 			ExceptionHandler.ReportFormat = ReportFormatType.Xml;
 			ExceptionHandler.DumpType = MinidumpType.NoDump;
-			ExceptionHandler.SupportEMail = "your@email.com";
 			ExceptionHandler.SupportURL = "http://www.intellesoft.net";
 			ExceptionHandler.SupportHost = "localhost";
 			ExceptionHandler.SupportPort = 9999;

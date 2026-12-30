@@ -8,6 +8,7 @@ This project is a fork of https://github.com/bchavez/BugTrap. With a different p
 ## Changelog:    
 * Add support for VS2026 (VS2022 and older are no longer supported)
 * Add CMake support (native client)
+* Replace .NET Framework with .NET 10 and later (managed client)
 * Add support for https server
 * Upgrade zlib
 * Remove x86 support
@@ -33,7 +34,8 @@ The BugTrap source code and binaries in this repository are granted by the origi
 * `BugTrap[U][D][N].lib` - BugTrap library file used by linker.
   * **`[U]`** - Unicode aware version has 'U' letter. ANSI version doesn't have 'U' letter.
   * **`[D]`** - Debug version has 'D' letter. Release version doesn't have 'D' letter.
-  * **`[N]`** - managed (.NET) version has 'N' letter. Native version doesn't have 'N' letter.
+  * **`[N]`** - managed (.NET 10 and later) version has 'N' letter. Native version doesn't have 'N' letter.
+* `Ijwhost.dll` - Microsoft loader for C++/CLI DLLs, required by the managed version only. Windows does not include it: ship it next to `BugTrap[D]N.dll`, otherwise .NET cannot load the DLL.
 * `dbghelp.dll` - DbgHelp library (see ["BugTrap Developer's Guide"](https://raw.githubusercontent.com/Brouilles/BugTrap/master/doc/BugTrap.pdf)                                      for details).
 * `BugTrap.h` - Header file with BugTrap API definitions.
 * `BTTrace.h` - C++ wrapper of custom logging functions.
@@ -41,9 +43,19 @@ The BugTrap source code and binaries in this repository are granted by the origi
 
 Please see ["BugTrap Developer's Guide"](https://raw.githubusercontent.com/Brouilles/BugTrap/master/doc/BugTrap.pdf) for additional information about file types used by BugTrap for Win32/x64.
 
+## Build the managed client
+
+The managed client targets `net10.0-windows` (x64). The same DLL runs on .NET 10 and later. The build needs Visual Studio 2026 with C++/CLI support and the .NET 10 SDK:
+
+```
+msbuild source/BugTrap.vs2026.slnx /p:Configuration=".NET Release" /p:Platform=x64
+```
+
+Reference `BugTrapN.dll` from a project that targets `net10.0-windows` or later. See `source/Examples/BugTrapNetTest`.
+
 ## Build with CMake
 
-The native client builds with CMake and MSVC (x64). The managed (.NET) variant still needs the Visual Studio solutions in `source/`.
+The native client builds with CMake and MSVC (x64).
 
 ```
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release

@@ -16,6 +16,7 @@
 
 #ifdef _MANAGED
  #pragma unmanaged              // Compile all code as unmanaged by default
+ #pragma warning (disable : 4679) // C++/CLI cannot import the static abstract members of .NET interfaces
 #endif
 
 #define WIN32_LEAN_AND_MEAN		// Exclude rarely-used stuff from Windows headers

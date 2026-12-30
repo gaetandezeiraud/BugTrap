@@ -24,9 +24,8 @@ namespace BugTrapNetTest
 			// The following steps may be taken to resolve this issue:
 			// 1. copy app.exe.manifest  file  from  this  project to your
 			// own project.
-			// 2. open  project properties  and add the  following command
-			// to post build events:
-			// copy "$(ProjectDir)app.exe.manifest" "$(TargetPath).manifest"
+			// 2. add the following property to your project file:
+			// <ApplicationManifest>app.exe.manifest</ApplicationManifest>
 
 			Application.EnableVisualStyles();
 			Application.SetCompatibleTextRenderingDefault(false);

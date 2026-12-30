@@ -34,7 +34,6 @@ namespace IntelleSoft
 		private ref class StackFrameEnumerator
 		{
 		public:
-			StackFrameEnumerator(Thread^ thread);
 			StackFrameEnumerator(Exception^ exception);
 			void InitStackTrace(void);
 			StackFrame^ GetFirstStackTraceEntry(void);
@@ -50,15 +49,9 @@ namespace IntelleSoft
 			int frameIndex;
 		};
 
-		inline StackFrameEnumerator::StackFrameEnumerator(Thread^ thread)
-		{
-			this->stackTrace = gcnew StackTrace(thread, true);
-			this->frameIndex = int::MaxValue;
-		}
-
 		inline StackFrameEnumerator::StackFrameEnumerator(System::Exception^ exception)
 		{
-			this->stackTrace = gcnew StackTrace(exception, true);
+			this->stackTrace = exception != nullptr ? gcnew StackTrace(exception, true) : gcnew StackTrace(true);
 			this->frameIndex = int::MaxValue;
 			this->exception = exception;
 		}
